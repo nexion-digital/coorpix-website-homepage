@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Web — The Ledger and the autonomy dial</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:Inter,system-ui,sans-serif;background:#f9fafb;color:#111827}
+a{color:#4338ca}a:hover{color:#3730a3}
+button{font-family:inherit}
+</style>
+</helmet>
+
+<div style="width: 1440px; height: 900px; box-sizing: border-box; display: flex; flex-direction: column; background: #f9fafb; overflow: hidden;">
+
+  <div style="height: 52px; flex-shrink: 0; background: #111827; display: flex; align-items: center; padding: 0 16px; gap: 20px;">
+    <div style="display: flex; align-items: center; gap: 8px;">
+      <div style="width: 22px; height: 22px; border-radius: 6px; background: #41ae75; display: flex; align-items: center; justify-content: center;">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round"><path d="M4 18V7l8 7 8-7v11"></path></svg>
+      </div>
+      <span style="color: #ffffff; font-size: 15px; font-weight: 700; letter-spacing: -0.01em;">MotionOps</span>
+      <span style="color: #6b7280; font-size: 11px; font-weight: 600; border: 1px solid #374151; border-radius: 9999px; padding: 1px 7px; margin-left: 2px;">2.0</span>
+    </div>
+    <div style="display: flex; align-items: center; gap: 2px; margin-left: 12px;">
+      <div style="color: rgba(255,255,255,0.6); font-size: 13px; font-weight: 500; padding: 6px 13px; border-radius: 8px;">Mo</div>
+      <div style="color: rgba(255,255,255,0.6); font-size: 13px; font-weight: 500; padding: 6px 13px; border-radius: 8px;">Records</div>
+      <div style="color: rgba(255,255,255,0.6); font-size: 13px; font-weight: 500; padding: 6px 13px; border-radius: 8px;">Channels</div>
+      <div style="background: #000000; color: #ffffff; font-size: 13px; font-weight: 500; padding: 6px 13px; border-radius: 8px;">Ledger</div>
+    </div>
+    <div style="flex-grow: 1;"></div>
+    <div style="width: 30px; height: 30px; border-radius: 9999px; background: #4338ca; color: #ffffff; font-size: 12px; font-weight: 600; display: flex; align-items: center; justify-content: center;">TM</div>
+  </div>
+
+  <!-- HEADER BAND -->
+  <div style="flex-shrink: 0; background: #ffffff; border-bottom: 1px solid #e5e7eb; padding: 20px 28px 16px; display: flex; align-items: flex-end; gap: 20px;">
+    <div>
+      <h1 style="margin: 0; font-size: 24px; font-weight: 600; letter-spacing: -0.01em;">Ledger</h1>
+      <div style="font-size: 13px; color: #6b7280; margin-top: 4px;">Everything Mo did, and the button that takes it back.</div>
+    </div>
+    <div style="flex-grow: 1;"></div>
+    <div style="display: flex; gap: 6px;">
+      <div style="font-size: 13px; font-weight: 500; color: #111827; background: #f3f4f6; border-radius: 6px; padding: 7px 13px;">Today</div>
+      <div style="font-size: 13px; font-weight: 500; color: #6b7280; padding: 7px 13px;">This week</div>
+      <div style="font-size: 13px; font-weight: 500; color: #6b7280; padding: 7px 13px;">Money only</div>
+      <div style="font-size: 13px; font-weight: 500; color: #6b7280; padding: 7px 13px;">Reversed</div>
+    </div>
+  </div>
+
+  <div style="flex-grow: 1; display: flex; min-height: 0; padding: 20px 28px 0; gap: 20px;">
+
+    <!-- FEED -->
+    <div style="flex-grow: 1; min-width: 0; display: flex; flex-direction: column; gap: 10px; overflow: hidden;">
+
+      <div style="display: flex; align-items: center; gap: 16px; padding-bottom: 2px;">
+        <div style="display: flex; align-items: center; gap: 6px;"><span style="width: 8px; height: 8px; border-radius: 9999px; background: #41ae75;"></span><span style="font-size: 12px; color: #6b7280;">Did it</span></div>
+        <div style="display: flex; align-items: center; gap: 6px;"><span style="width: 8px; height: 8px; border-radius: 9999px; background: #f59e0b;"></span><span style="font-size: 12px; color: #6b7280;">You confirmed</span></div>
+        <div style="display: flex; align-items: center; gap: 6px;"><span style="width: 8px; height: 8px; border-radius: 9999px; background: #ef4444;"></span><span style="font-size: 12px; color: #6b7280;">Money — you read it back</span></div>
+        <div style="flex-grow: 1;"></div>
+        <span style="font-size: 12px; color: #6b7280;">142 actions today · 2 reversed</span>
+      </div>
+
+      <sc-for list="{{ entries }}" as="e" hint-placeholder-count="6">
+      <div style="{{ e.cardStyle }}">
+        <div style="width: 62px; flex-shrink: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 6px; padding-top: 1px;">
+          <span style="font-size: 12px; font-weight: 600; color: #6b7280;">{{ e.time }}</span>
+          <span style="{{ e.dotStyle }}"></span>
+        </div>
+        <div style="flex-grow: 1; min-width: 0; display: flex; flex-direction: column; gap: 5px;">
+          <div style="display: flex; align-items: center; gap: 8px;">
+            <span style="font-size: 14px; font-weight: 600; color: #111827;">{{ e.title }}</span>
+            <span style="{{ e.tagStyle }}">{{ e.tag }}</span>
+          </div>
+          <div style="font-size: 13px; color: #374151; line-height: 1.5;">{{ e.detail }}</div>
+          <div style="font-size: 12px; color: #9ca3af;">{{ e.meta }}</div>
+        </div>
+        <div style="flex-shrink: 0; display: flex; align-items: center;">
+          <button type="button" style="{{ e.btnStyle }}">{{ e.btn }}</button>
+        </div>
+      </div>
+      </sc-for>
+
+    </div>
+
+    <!-- AUTONOMY SIDEBAR -->
+    <div style="width: 352px; flex-shrink: 0; display: flex; flex-direction: column; gap: 14px;">
+
+      <div style="background: #ffffff; border: 1px solid #e5e7eb; border-radius: 8px; box-shadow: 0 1px 2px 0 rgba(0,0,0,0.05); padding: 18px;">
+        <div style="font-size: 14px; font-weight: 600;">How much rope Mo gets</div>
+        <div style="font-size: 12px; color: #6b7280; margin-top: 3px; line-height: 1.5;">Set it per kind of work. Money never goes past Ask me.</div>
+
+        <div style="margin-top: 16px; display: flex; flex-direction: column; gap: 16px;">
+          <sc-for list="{{ dials }}" as="d" hint-placeholder-count="5">
+          <div style="display: flex; flex-direction: column; gap: 7px;">
+            <div style="display: flex; align-items: baseline; gap: 8px;">
+              <span style="font-size: 13px; font-weight: 500; color: #111827;">{{ d.label }}</span>
+              <div style="flex-grow: 1;"></div>
+              <span style="{{ d.valueStyle }}">{{ d.value }}</span>
+            </div>
+            <div style="display: flex; gap: 3px; height: 6px;">
+              <div style="{{ d.s1 }}"></div>
+              <div style="{{ d.s2 }}"></div>
+              <div style="{{ d.s3 }}"></div>
+              <div style="{{ d.s4 }}"></div>
+            </div>
+          </div>
+          </sc-for>
+        </div>
+
+        <div style="margin-top: 16px; display: flex; justify-content: space-between; font-size: 10px; color: #9ca3af; font-weight: 500;">
+          <span>Ask me</span><span>Draft</span><span>Tell me</span><span>Handle it</span>
+        </div>
+      </div>
+
+      <div style="background: #ecfdf5; border: 1px solid #a7f3d0; border-radius: 8px; padding: 16px; display: flex; flex-direction: column; gap: 10px;">
+        <div style="display: flex; align-items: center; gap: 8px;">
+          <span style="width: 22px; height: 22px; border-radius: 9999px; background: #ffffff; border: 1px solid #a7f3d0; display: flex; align-items: center; justify-content: center;">
+            <span style="width: 7px; height: 7px; border-radius: 9999px; background: #41ae75;"></span>
+          </span>
+          <span style="font-size: 13px; font-weight: 600; color: #065f46;">Mo wants a promotion</span>
+        </div>
+        <div style="font-size: 13px; line-height: 1.55; color: #065f46;">You have approved 40 of my last 40 on-my-way texts without a single edit. Want me to just send them?</div>
+        <div style="display: flex; gap: 8px; margin-top: 2px;">
+          <button type="button" style="font-size: 13px; font-weight: 600; color: #ffffff; background: #41ae75; border: 0; border-radius: 6px; padding: 8px 15px; cursor: pointer;">Go Ahead</button>
+          <button type="button" style="font-size: 13px; font-weight: 500; color: #065f46; background: #ffffff; border: 1px solid #a7f3d0; border-radius: 6px; padding: 8px 15px; cursor: pointer;">Keep Asking</button>
+        </div>
+      </div>
+
+      <div style="background: #ffffff; border: 1px solid #e5e7eb; border-radius: 8px; padding: 16px;">
+        <div style="font-size: 14px; font-weight: 600;">Rules Mo learned this week</div>
+        <div style="margin-top: 11px; display: flex; flex-direction: column; gap: 9px;">
+          <div style="font-size: 13px; color: #374151; line-height: 1.5; padding-left: 13px; border-left: 2px solid #e5e7eb;">Never book Dana past 3 pm on Fridays.</div>
+          <div style="font-size: 13px; color: #374151; line-height: 1.5; padding-left: 13px; border-left: 2px solid #e5e7eb;">Bellweather always gets an emailed PO number on the invoice.</div>
+          <div style="font-size: 13px; color: #374151; line-height: 1.5; padding-left: 13px; border-left: 2px solid #e5e7eb;">Attic installs always include a platform and a drain pan.</div>
+        </div>
+        <button type="button" style="margin-top: 13px; font-size: 12px; font-weight: 500; color: #4338ca; background: #eef2ff; border: 0; border-radius: 6px; padding: 6px 12px; cursor: pointer;">See All 47 Rules</button>
+      </div>
+
+    </div>
+  </div>
+</div>
+</x-dc>
+
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  card(tone) {
+    var base = 'background: #ffffff; border: 1px solid #e5e7eb; border-radius: 8px; box-shadow: 0 1px 2px 0 rgba(0,0,0,0.05); padding: 14px 16px; display: flex; gap: 14px; align-items: flex-start;';
+    if (tone === 'red') return base.replace('border: 1px solid #e5e7eb;', 'border: 1px solid #e5e7eb; border-left: 3px solid #ef4444;');
+    if (tone === 'amber') return base.replace('border: 1px solid #e5e7eb;', 'border: 1px solid #e5e7eb; border-left: 3px solid #f59e0b;');
+    return base.replace('border: 1px solid #e5e7eb;', 'border: 1px solid #e5e7eb; border-left: 3px solid #41ae75;');
+  }
+  dot(tone) {
+    var c = tone === 'red' ? '#ef4444' : (tone === 'amber' ? '#f59e0b' : '#41ae75');
+    return 'width: 9px; height: 9px; border-radius: 9999px; background: ' + c + ';';
+  }
+  tag(tone) {
+    var base = 'font-size: 10px; font-weight: 700; letter-spacing: 0.05em; border-radius: 4px; padding: 2px 7px;';
+    if (tone === 'red') return base + ' background: #fee2e2; color: #991b1b;';
+    if (tone === 'amber') return base + ' background: #fef3c7; color: #92400e;';
+    if (tone === 'gray') return base + ' background: #f3f4f6; color: #4b5563;';
+    return base + ' background: #d1fae5; color: #065f46;';
+  }
+  btn(kind) {
+    var base = 'font-size: 12px; font-weight: 500; border-radius: 6px; padding: 7px 13px; cursor: pointer; font-family: inherit;';
+    if (kind === 'undone') return base + ' background: #f3f4f6; color: #9ca3af; border: 1px solid #e5e7eb;';
+    return base + ' background: #ffffff; color: #374151; border: 1px solid #d1d5db;';
+  }
+  seg(on, tone) {
+    var c = tone === 'red' ? '#ef4444' : '#41ae75';
+    return 'flex-grow: 1; border-radius: 9999px; background: ' + (on ? c : '#e5e7eb') + ';';
+  }
+  val(tone) {
+    var base = 'font-size: 11px; font-weight: 600; border-radius: 9999px; padding: 2px 9px;';
+    if (tone === 'red') return base + ' background: #fee2e2; color: #991b1b;';
+    return base + ' background: #d1fae5; color: #065f46;';
+  }
+
+  renderVals() {
+    return {
+      entries: [
+        {
+          time: '9:41 pm', cardStyle: this.card('green'), dotStyle: this.dot('green'),
+          title: 'Answered a call and booked it', tag: 'AFTER HOURS', tagStyle: this.tag('green'),
+          detail: 'Marta Vance, no heat, two kids at home. Booked 8:00 am with Marcus. Told her it is a $89 diagnostic, waived on repair.',
+          meta: 'Call 4m 12s · transcript attached · lead source: Google LSA · confidence high',
+          btn: 'Undo', btnStyle: this.btn('normal')
+        },
+        {
+          time: '7:02 am', cardStyle: this.card('amber'), dotStyle: this.dot('amber'),
+          title: 'Moved three jobs off Luis', tag: 'YOU CONFIRMED', tagStyle: this.tag('amber'),
+          detail: 'Chen and Brennan to Marcus. Hartley tune-up to Thursday 10 am. Ramirez left alone as you said.',
+          meta: 'You approved at 7:04 am · 2 customer texts sent · Marcus notified',
+          btn: 'Undo', btnStyle: this.btn('normal')
+        },
+        {
+          time: '7:44 am', cardStyle: this.card('green'), dotStyle: this.dot('green'),
+          title: 'Filed a voice note from Luis', tag: 'DID IT', tagStyle: this.tag('green'),
+          detail: 'Heat exchanger cracked on the Okafor unit. Logged to equipment record, flagged as a safety issue, drafted a replacement quote.',
+          meta: 'Photo read: Trane XR14, serial 8829B, out of warranty since March',
+          btn: 'Undo', btnStyle: this.btn('normal')
+        },
+        {
+          time: '11:18 am', cardStyle: this.card('red'), dotStyle: this.dot('red'),
+          title: 'Sent invoice INV-2371 — $1,024.00', tag: 'MONEY', tagStyle: this.tag('red'),
+          detail: 'Peterson panel upgrade. Labor 3.5h $525, materials $310, surge protector $189. The surge protector was not on the work order — I took it from Luis’s materials log at 1:12 pm and flagged it for you.',
+          meta: 'You read it back and confirmed at 11:18 am · paid by card at 11:31 am',
+          btn: 'Undo', btnStyle: this.btn('normal')
+        },
+        {
+          time: '1:05 pm', cardStyle: this.card('amber'), dotStyle: this.dot('amber'),
+          title: 'Reversed — texted the wrong Johnson', tag: 'YOU UNDID THIS', tagStyle: this.tag('gray'),
+          detail: 'I sent an appointment reminder to Ray Johnson instead of Rae Johnson. You undid it 40 seconds later. I sent a correction and I now ask when two names are this close.',
+          meta: 'New rule created: confirm the address when two customers share a surname',
+          btn: 'Undone', btnStyle: this.btn('undone')
+        },
+        {
+          time: '2:30 pm', cardStyle: this.card('green'), dotStyle: this.dot('green'),
+          title: 'Chased four overdue invoices', tag: 'DID IT', tagStyle: this.tag('green'),
+          detail: 'Texted Hartley and Okafor, emailed Bellweather and Ridgeline with the PO numbers on them. Quiet hours and consent checked on all four.',
+          meta: '$15,375 chased · Ridgeline opened the link within 3 minutes',
+          btn: 'Undo', btnStyle: this.btn('normal')
+        }
+      ],
+
+      dials: [
+        { label: 'Customer texts and reminders', value: 'Handle it', valueStyle: this.val('green'), s1: this.seg(true,'g'), s2: this.seg(true,'g'), s3: this.seg(true,'g'), s4: this.seg(true,'g') },
+        { label: 'Booking and rescheduling', value: 'Tell me', valueStyle: this.val('green'), s1: this.seg(true,'g'), s2: this.seg(true,'g'), s3: this.seg(true,'g'), s4: this.seg(false,'g') },
+        { label: 'Quotes and proposals', value: 'Draft', valueStyle: this.val('green'), s1: this.seg(true,'g'), s2: this.seg(true,'g'), s3: this.seg(false,'g'), s4: this.seg(false,'g') },
+        { label: 'Invoices and payments', value: 'Ask me', valueStyle: this.val('red'), s1: this.seg(true,'red'), s2: this.seg(false,'red'), s3: this.seg(false,'red'), s4: this.seg(false,'red') },
+        { label: 'Payroll and contracts', value: 'Ask me', valueStyle: this.val('red'), s1: this.seg(true,'red'), s2: this.seg(false,'red'), s3: this.seg(false,'red'), s4: this.seg(false,'red') }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

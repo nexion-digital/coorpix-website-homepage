@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Mobile — Money never moves without you</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:Inter,system-ui,sans-serif;background:#f9fafb;color:#111827}
+a{color:#4338ca}a:hover{color:#3730a3}
+button{font-family:inherit}
+</style>
+</helmet>
+
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #f9fafb; display: flex; flex-direction: column; overflow: hidden;">
+
+  <div style="flex-shrink: 0; background: #ffffff; border-bottom: 1px solid #e5e7eb; padding: 16px 18px 14px; display: flex; align-items: center; gap: 10px;">
+    <span style="width: 30px; height: 30px; border-radius: 9999px; background: #fee2e2; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#991b1b" stroke-width="2.3" stroke-linecap="round"><rect x="2" y="5" width="20" height="14" rx="2"></rect><path d="M2 10h20"></path></svg>
+    </span>
+    <div style="flex-grow: 1;">
+      <div style="font-size: 15px; font-weight: 600;">Payroll, week of Sep 15</div>
+      <div style="font-size: 12px; color: #6b7280;">Mo has it ready. It needs you.</div>
+    </div>
+    <span style="font-size: 10px; font-weight: 700; color: #991b1b; background: #fee2e2; border-radius: 4px; padding: 3px 8px; letter-spacing: 0.05em;">MONEY</span>
+  </div>
+
+  <div style="flex-grow: 1; padding: 16px 18px; display: flex; flex-direction: column; gap: 13px; min-height: 0; overflow: hidden;">
+
+    <div style="background: #111827; border-radius: 14px; padding: 16px 18px; display: flex; flex-direction: column; gap: 11px;">
+      <div style="display: flex; align-items: center; gap: 9px;">
+        <div style="display: flex; align-items: flex-end; gap: 3px; height: 16px;">
+          <div style="width: 3px; height: 7px; background: #41ae75; border-radius: 9999px;"></div>
+          <div style="width: 3px; height: 14px; background: #41ae75; border-radius: 9999px;"></div>
+          <div style="width: 3px; height: 16px; background: #41ae75; border-radius: 9999px;"></div>
+          <div style="width: 3px; height: 9px; background: #41ae75; border-radius: 9999px;"></div>
+        </div>
+        <span style="font-size: 11px; font-weight: 600; color: #41ae75; text-transform: uppercase; letter-spacing: 0.06em;">Mo is reading this out</span>
+      </div>
+      <div style="font-size: 15px; line-height: 1.6; color: #ffffff;">"Four people, one hundred sixty-eight hours, twelve of them overtime. Gross <span style="font-weight: 700; color: #6ee7b7;">nine thousand, four hundred and twelve dollars</span>. Say yes and it goes to Gusto tonight."</div>
+    </div>
+
+    <div style="background: #ffffff; border: 1px solid #e5e7eb; border-radius: 12px; overflow: hidden;">
+      <sc-for list="{{ people }}" as="p" hint-placeholder-count="4">
+      <div style="padding: 13px 15px; border-bottom: 1px solid #f3f4f6; display: flex; align-items: center; gap: 11px;">
+        <div style="{{ p.avatarStyle }}">{{ p.initials }}</div>
+        <div style="flex-grow: 1; min-width: 0;">
+          <div style="font-size: 13px; font-weight: 600; color: #111827;">{{ p.name }}</div>
+          <div style="font-size: 11px; color: #6b7280; margin-top: 1px;">{{ p.hours }}</div>
+        </div>
+        <span style="font-size: 14px; font-weight: 600; color: #111827; font-variant-numeric: tabular-nums;">{{ p.amount }}</span>
+      </div>
+      </sc-for>
+      <div style="padding: 13px 15px; background: #f9fafb; display: flex; align-items: center;">
+        <span style="font-size: 13px; font-weight: 600; color: #374151;">Gross</span>
+        <div style="flex-grow: 1;"></div>
+        <span style="font-size: 19px; font-weight: 700; font-variant-numeric: tabular-nums;">$9,412.00</span>
+      </div>
+    </div>
+
+    <div style="background: #fef3c7; border: 1px solid #fcd34d; border-radius: 12px; padding: 13px 15px; display: flex; gap: 11px; align-items: flex-start;">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#92400e" stroke-width="2.2" stroke-linecap="round" style="flex-shrink: 0; margin-top: 2px;"><path d="M12 9v4"></path><path d="M12 17h.01"></path><path d="M10.3 3.9L2 18a2 2 0 001.7 3h16.6a2 2 0 001.7-3L13.7 3.9a2 2 0 00-3.4 0z"></path></svg>
+      <div style="font-size: 13px; line-height: 1.55; color: #92400e;">Sam clocked 11 hours on Thursday with no job attached after 4 pm. I left it as paid, non-billable. Worth asking him.</div>
+    </div>
+
+    <div style="flex-grow: 1;"></div>
+
+    <div style="display: flex; align-items: center; gap: 8px; justify-content: center;">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#9ca3af" stroke-width="2.2" stroke-linecap="round"><path d="M9 14l-4-4 4-4"></path><path d="M5 10h11a4 4 0 010 8h-1"></path></svg>
+      <span style="font-size: 12px; color: #6b7280;">Reversible for 30 minutes after you send it.</span>
+    </div>
+  </div>
+
+  <div style="flex-shrink: 0; background: #ffffff; border-top: 1px solid #e5e7eb; padding: 16px 18px 22px; display: flex; flex-direction: column; gap: 10px;">
+    <button type="button" style="height: 58px; border-radius: 14px; border: 0; background: #111827; color: #ffffff; font-size: 16px; font-weight: 600; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 10px;">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#41ae75" stroke-width="2.4" stroke-linecap="round"><path d="M20 6L9 17l-5-5"></path></svg>
+      <span>Hold to Send $9,412.00</span>
+    </button>
+    <div style="display: flex; gap: 10px;">
+      <button type="button" style="flex-grow: 1; height: 46px; border-radius: 12px; border: 1px solid #d1d5db; background: #ffffff; color: #374151; font-size: 14px; font-weight: 500; cursor: pointer;">Fix Something</button>
+      <button type="button" style="flex-grow: 1; height: 46px; border-radius: 12px; border: 1px solid #d1d5db; background: #ffffff; color: #374151; font-size: 14px; font-weight: 500; cursor: pointer;">Not Now</button>
+    </div>
+  </div>
+</div>
+</x-dc>
+
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  avatar(c) {
+    return 'width: 32px; height: 32px; border-radius: 9999px; color: #ffffff; font-size: 11px; font-weight: 600; display: flex; align-items: center; justify-content: center; flex-shrink: 0; background: ' + c + ';';
+  }
+  renderVals() {
+    return {
+      people: [
+        { name: 'Luis Ortega', initials: 'LO', avatarStyle: this.avatar('#4338ca'), hours: '46.5 h · 6.5 overtime', amount: '$2,891.00' },
+        { name: 'Marcus Webb', initials: 'MW', avatarStyle: this.avatar('#41ae75'), hours: '41.0 h · 1.0 overtime', amount: '$2,364.00' },
+        { name: 'Dana Reyes', initials: 'DR', avatarStyle: this.avatar('#8b5cf6'), hours: '38.5 h', amount: '$2,079.00' },
+        { name: 'Sam Pike', initials: 'SP', avatarStyle: this.avatar('#f59e0b'), hours: '42.0 h · 4.5 overtime', amount: '$2,078.00' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

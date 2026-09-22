@@ -1,0 +1,407 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Web — Mo and the Canvas</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:Inter,system-ui,sans-serif;background:#f9fafb;color:#111827}
+a{color:#4338ca}a:hover{color:#3730a3}
+button{font-family:inherit}
+</style>
+</helmet>
+
+<div style="width: 1440px; height: 900px; box-sizing: border-box; display: flex; flex-direction: column; background: #f9fafb; overflow: hidden;">
+
+  <!-- TOP BAR -->
+  <div style="height: 52px; flex-shrink: 0; background: #111827; display: flex; align-items: center; padding: 0 16px; gap: 20px;">
+    <div style="display: flex; align-items: center; gap: 8px;">
+      <div style="width: 22px; height: 22px; border-radius: 6px; background: #41ae75; display: flex; align-items: center; justify-content: center;">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round"><path d="M4 18V7l8 7 8-7v11"></path></svg>
+      </div>
+      <span style="color: #ffffff; font-size: 15px; font-weight: 700; letter-spacing: -0.01em;">MotionOps</span>
+      <span style="color: #6b7280; font-size: 11px; font-weight: 600; border: 1px solid #374151; border-radius: 9999px; padding: 1px 7px; margin-left: 2px;">2.0</span>
+    </div>
+
+    <div style="display: flex; align-items: center; gap: 2px; margin-left: 12px;">
+      <div style="background: #000000; color: #ffffff; font-size: 13px; font-weight: 500; padding: 6px 13px; border-radius: 8px;">Mo</div>
+      <div style="color: rgba(255,255,255,0.6); font-size: 13px; font-weight: 500; padding: 6px 13px; border-radius: 8px;">Records</div>
+      <div style="color: rgba(255,255,255,0.6); font-size: 13px; font-weight: 500; padding: 6px 13px; border-radius: 8px;">Channels</div>
+      <div style="color: rgba(255,255,255,0.6); font-size: 13px; font-weight: 500; padding: 6px 13px; border-radius: 8px;">Ledger</div>
+    </div>
+
+    <div style="flex-grow: 1;"></div>
+
+    <button type="button" style="display: flex; align-items: center; gap: 7px; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.14); border-radius: 8px; padding: 5px 10px; cursor: pointer;">
+      <span style="width: 6px; height: 6px; border-radius: 9999px; background: #41ae75;"></span>
+      <span style="color: rgba(255,255,255,0.9); font-size: 12px; font-weight: 500;">Autonomy: Do it and tell me</span>
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.6)" stroke-width="2.4" stroke-linecap="round"><path d="M6 9l6 6 6-6"></path></svg>
+    </button>
+    <button type="button" aria-label="Notifications" style="width: 32px; height: 32px; border: 0; background: transparent; border-radius: 8px; cursor: pointer; display: flex; align-items: center; justify-content: center;">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.6)" stroke-width="2" stroke-linecap="round"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.7 21a2 2 0 01-3.4 0"></path></svg>
+    </button>
+    <div style="width: 30px; height: 30px; border-radius: 9999px; background: #4338ca; color: #ffffff; font-size: 12px; font-weight: 600; display: flex; align-items: center; justify-content: center;">TM</div>
+  </div>
+
+  <!-- BODY -->
+  <div style="flex-grow: 1; display: flex; min-height: 0;">
+
+    <!-- MO RAIL -->
+    <div style="width: 452px; flex-shrink: 0; background: #ffffff; border-right: 1px solid #e5e7eb; display: flex; flex-direction: column;">
+
+      <div style="height: 48px; flex-shrink: 0; border-bottom: 1px solid #e5e7eb; display: flex; align-items: center; padding: 0 18px; gap: 9px;">
+        <span style="width: 24px; height: 24px; border-radius: 9999px; background: #ecfdf5; border: 1px solid #a7f3d0; display: flex; align-items: center; justify-content: center;">
+          <span style="width: 8px; height: 8px; border-radius: 9999px; background: #41ae75;"></span>
+        </span>
+        <span style="font-size: 14px; font-weight: 600;">Mo</span>
+        <span style="font-size: 12px; color: #6b7280;">Tuesday, Sep 22</span>
+        <div style="flex-grow: 1;"></div>
+        <span style="font-size: 11px; font-weight: 600; color: #065f46; background: #d1fae5; border-radius: 9999px; padding: 3px 9px;">Voice on</span>
+      </div>
+
+      <div style="flex-grow: 1; padding: 18px; display: flex; flex-direction: column; gap: 14px; overflow: hidden;">
+
+        <div style="font-size: 11px; font-weight: 600; color: #9ca3af; text-transform: uppercase; letter-spacing: 0.06em;">6:58 am · Morning brief</div>
+
+        <div style="background: #f9fafb; border: 1px solid #e5e7eb; border-radius: 12px; padding: 14px 15px; display: flex; flex-direction: column; gap: 9px;">
+          <div style="font-size: 14px; line-height: 1.5; color: #111827;">Nine jobs today. Two things need you.</div>
+          <div style="display: flex; flex-direction: column; gap: 7px;">
+            <div style="display: flex; gap: 9px; align-items: flex-start;">
+              <span style="width: 6px; height: 6px; border-radius: 9999px; background: #f59e0b; margin-top: 7px; flex-shrink: 0;"></span>
+              <span style="font-size: 13px; line-height: 1.5; color: #374151;">Luis is 2 hours into the Delgado repipe and it has grown. His 2:00 and 3:30 are at risk.</span>
+            </div>
+            <div style="display: flex; gap: 9px; align-items: flex-start;">
+              <span style="width: 6px; height: 6px; border-radius: 9999px; background: #3b82f6; margin-top: 7px; flex-shrink: 0;"></span>
+              <span style="font-size: 13px; line-height: 1.5; color: #374151;">I answered a no-heat call at 9:41 pm and booked it for 8 am. Marcus has it.</span>
+            </div>
+          </div>
+        </div>
+
+        <div style="display: flex; justify-content: flex-end;">
+          <div style="max-width: 330px; background: #111827; color: #ffffff; border-radius: 12px 12px 3px 12px; padding: 11px 14px; font-size: 14px; line-height: 1.5;">Tuesday blew up. Fix the board and keep the Ramirez maintenance where it is.</div>
+        </div>
+
+        <div style="display: flex; flex-direction: column; gap: 9px;">
+          <div style="font-size: 14px; line-height: 1.55; color: #111827;">Moved two of Luis's jobs to Marcus and pushed the Hartley tune-up to Thursday 10 am. Ramirez untouched.</div>
+          <div style="font-size: 13px; line-height: 1.55; color: #6b7280;">Marcus picks up 22 minutes of drive time. Everyone still gets home before 5.</div>
+          <div style="display: flex; align-items: center; gap: 7px; font-size: 12px; color: #4338ca; font-weight: 500;">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#4338ca" stroke-width="2.2" stroke-linecap="round"><path d="M9 18l6-6-6-6"></path></svg>
+            <span>Board on the right. Nothing sent yet.</span>
+          </div>
+        </div>
+
+        <div style="flex-grow: 1;"></div>
+
+        <div style="display: flex; flex-wrap: wrap; gap: 7px;">
+          <button type="button" onClick="{{ showBoard }}" style="{{ chipBoard }}">Show the board</button>
+          <button type="button" onClick="{{ showAr }}" style="{{ chipAr }}">Who owes us money?</button>
+          <button type="button" onClick="{{ showMargin }}" style="{{ chipMargin }}">Margin this week</button>
+        </div>
+      </div>
+
+      <div style="flex-shrink: 0; padding: 14px 18px 18px; border-top: 1px solid #e5e7eb;">
+        <div style="display: flex; align-items: center; gap: 10px; border: 1px solid #d1d5db; border-radius: 12px; padding: 9px 9px 9px 14px; background: #ffffff;">
+          <label for="mo-say" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0);">Tell Mo what to do</label>
+          <input id="mo-say" type="text" placeholder="Tell Mo what to do" style="flex-grow: 1; border: 0; outline: none; font-size: 14px; font-family: inherit; color: #111827; background: transparent;">
+          <button type="button" aria-label="Hold to talk" style="width: 34px; height: 34px; border-radius: 9999px; border: 0; background: #41ae75; cursor: pointer; display: flex; align-items: center; justify-content: center;">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.1" stroke-linecap="round"><rect x="9" y="2" width="6" height="12" rx="3"></rect><path d="M5 11a7 7 0 0014 0"></path><path d="M12 18v4"></path></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- CANVAS -->
+    <div style="flex-grow: 1; min-width: 0; display: flex; flex-direction: column; background: #f9fafb;">
+
+      <div style="height: 48px; flex-shrink: 0; display: flex; align-items: center; padding: 0 22px; gap: 10px; border-bottom: 1px solid #e5e7eb; background: #ffffff;">
+        <span style="font-size: 11px; font-weight: 600; color: #6b7280; text-transform: uppercase; letter-spacing: 0.06em;">Canvas</span>
+        <span style="font-size: 14px; font-weight: 600; color: #111827;">{{ canvasTitle }}</span>
+        <span style="font-size: 12px; color: #9ca3af;">{{ canvasSub }}</span>
+        <div style="flex-grow: 1;"></div>
+        <button type="button" style="font-size: 12px; font-weight: 500; color: #4338ca; background: #eef2ff; border: 0; border-radius: 6px; padding: 5px 11px; cursor: pointer;">Open in Records</button>
+      </div>
+
+      <!-- BOARD VIEW -->
+      <sc-if value="{{ isBoard }}" hint-placeholder-val="{{ true }}">
+      <div style="flex-grow: 1; padding: 18px 22px; display: flex; flex-direction: column; gap: 12px; min-height: 0;">
+
+        <div style="display: flex; align-items: center; gap: 8px;">
+          <span style="font-size: 12px; font-weight: 600; color: #92400e; background: #fef3c7; border-radius: 9999px; padding: 4px 11px;">3 proposed changes</span>
+          <span style="font-size: 12px; color: #6b7280;">Drag any block to override Mo.</span>
+        </div>
+
+        <div style="flex-grow: 1; background: #ffffff; border: 1px solid #e5e7eb; border-radius: 8px; box-shadow: 0 1px 2px 0 rgba(0,0,0,0.05); display: flex; flex-direction: column; overflow: hidden; min-height: 0;">
+
+          <div style="display: flex; border-bottom: 1px solid #e5e7eb; background: #f9fafb; height: 34px; flex-shrink: 0; align-items: center;">
+            <div style="width: 148px; flex-shrink: 0; padding-left: 14px; font-size: 11px; font-weight: 600; color: #6b7280;">Technician</div>
+            <div style="flex-grow: 1; display: flex;">
+              <div style="flex-grow: 1; font-size: 11px; color: #9ca3af; border-left: 1px solid #e5e7eb; padding-left: 8px;">8 am</div>
+              <div style="flex-grow: 1; font-size: 11px; color: #9ca3af; border-left: 1px solid #e5e7eb; padding-left: 8px;">10 am</div>
+              <div style="flex-grow: 1; font-size: 11px; color: #9ca3af; border-left: 1px solid #e5e7eb; padding-left: 8px;">12 pm</div>
+              <div style="flex-grow: 1; font-size: 11px; color: #9ca3af; border-left: 1px solid #e5e7eb; padding-left: 8px;">2 pm</div>
+              <div style="flex-grow: 1; font-size: 11px; color: #9ca3af; border-left: 1px solid #e5e7eb; padding-left: 8px;">4 pm</div>
+            </div>
+          </div>
+
+          <sc-for list="{{ rows }}" as="row" hint-placeholder-count="4">
+          <div style="display: flex; border-bottom: 1px solid #f3f4f6; height: 92px; align-items: stretch;">
+            <div style="width: 148px; flex-shrink: 0; padding: 12px 0 0 14px; display: flex; gap: 9px; align-items: flex-start;">
+              <div style="{{ row.avatarStyle }}">{{ row.initials }}</div>
+              <div style="display: flex; flex-direction: column;">
+                <span style="font-size: 13px; font-weight: 600; color: #111827;">{{ row.name }}</span>
+                <span style="font-size: 11px; color: #6b7280;">{{ row.trade }}</span>
+              </div>
+            </div>
+            <div style="flex-grow: 1; position: relative; display: flex; align-items: center; padding: 0 8px; gap: 6px;">
+              <sc-for list="{{ row.jobs }}" as="job" hint-placeholder-count="3">
+              <div style="{{ job.style }}">
+                <span style="font-size: 12px; font-weight: 600; line-height: 1.3;">{{ job.title }}</span>
+                <span style="font-size: 11px; opacity: 0.8; line-height: 1.3;">{{ job.time }}</span>
+                <sc-if value="{{ job.moved }}" hint-placeholder-val="{{ true }}">
+                <span style="font-size: 10px; font-weight: 700; background: #41ae75; color: #ffffff; border-radius: 4px; padding: 1px 5px; align-self: flex-start; margin-top: 2px;">MOVED BY MO</span>
+                </sc-if>
+              </div>
+              </sc-for>
+            </div>
+          </div>
+          </sc-for>
+
+        </div>
+
+        <div style="flex-shrink: 0; background: #ffffff; border: 1px solid #e5e7eb; border-radius: 8px; box-shadow: 0 1px 2px 0 rgba(0,0,0,0.05); padding: 13px 16px; display: flex; align-items: center; gap: 14px;">
+          <span style="width: 26px; height: 26px; border-radius: 9999px; background: #fef3c7; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#92400e" stroke-width="2.2" stroke-linecap="round"><path d="M12 9v4"></path><path d="M12 17h.01"></path><path d="M10.3 3.9L2 18a2 2 0 001.7 3h16.6a2 2 0 001.7-3L13.7 3.9a2 2 0 00-3.4 0z"></path></svg>
+          </span>
+          <div style="display: flex; flex-direction: column; gap: 1px;">
+            <span style="font-size: 13px; font-weight: 600; color: #111827;">Needs your OK — 2 customers get a text</span>
+            <span style="font-size: 12px; color: #6b7280;">Hartley: moved to Thursday 10 am. Chen: Marcus instead of Luis, same window.</span>
+          </div>
+          <div style="flex-grow: 1;"></div>
+          <button type="button" style="font-size: 13px; font-weight: 500; color: #374151; background: #ffffff; border: 1px solid #d1d5db; border-radius: 6px; padding: 7px 13px; cursor: pointer;">Read the Texts</button>
+          <button type="button" style="font-size: 13px; font-weight: 600; color: #ffffff; background: #41ae75; border: 0; border-radius: 6px; padding: 8px 16px; cursor: pointer;">Apply All</button>
+        </div>
+      </div>
+      </sc-if>
+
+      <!-- AR VIEW -->
+      <sc-if value="{{ isAr }}" hint-placeholder-val="{{ true }}">
+      <div style="flex-grow: 1; padding: 18px 22px; display: flex; flex-direction: column; gap: 12px; min-height: 0;">
+        <div style="display: flex; gap: 10px;">
+          <div style="flex-grow: 1; background: #ffffff; border: 1px solid #e5e7eb; border-radius: 8px; padding: 14px 16px;">
+            <div style="font-size: 11px; font-weight: 600; color: #6b7280; text-transform: uppercase; letter-spacing: 0.05em;">Outstanding</div>
+            <div style="font-size: 30px; font-weight: 700; color: #111827; margin-top: 4px;">$38,410</div>
+          </div>
+          <div style="flex-grow: 1; background: #ffffff; border: 1px solid #e5e7eb; border-radius: 8px; padding: 14px 16px;">
+            <div style="font-size: 11px; font-weight: 600; color: #6b7280; text-transform: uppercase; letter-spacing: 0.05em;">Over 30 days</div>
+            <div style="font-size: 30px; font-weight: 700; color: #991b1b; margin-top: 4px;">$11,255</div>
+          </div>
+          <div style="flex-grow: 1; background: #ffffff; border: 1px solid #e5e7eb; border-radius: 8px; padding: 14px 16px;">
+            <div style="font-size: 11px; font-weight: 600; color: #6b7280; text-transform: uppercase; letter-spacing: 0.05em;">Avg days to pay</div>
+            <div style="font-size: 30px; font-weight: 700; color: #111827; margin-top: 4px;">19</div>
+          </div>
+        </div>
+
+        <div style="flex-grow: 1; background: #ffffff; border: 1px solid #e5e7eb; border-radius: 8px; box-shadow: 0 1px 2px 0 rgba(0,0,0,0.05); overflow: hidden; min-height: 0;">
+          <div style="display: flex; height: 34px; align-items: center; background: #f9fafb; border-bottom: 1px solid #e5e7eb; font-size: 11px; font-weight: 600; color: #6b7280; padding: 0 16px;">
+            <div style="width: 220px;">Customer</div>
+            <div style="width: 120px;">Invoice</div>
+            <div style="width: 110px;">Amount</div>
+            <div style="width: 110px;">Age</div>
+            <div style="flex-grow: 1;">Last contact</div>
+            <div style="width: 130px; text-align: right;">Mo suggests</div>
+          </div>
+          <sc-for list="{{ arRows }}" as="r" hint-placeholder-count="5">
+          <div style="display: flex; align-items: center; height: 52px; border-bottom: 1px solid #f3f4f6; padding: 0 16px; font-size: 13px;">
+            <div style="width: 220px; font-weight: 500; color: #111827;">{{ r.name }}</div>
+            <div style="width: 120px; color: #6b7280;">{{ r.inv }}</div>
+            <div style="width: 110px; font-weight: 600; color: #111827;">{{ r.amt }}</div>
+            <div style="width: 110px;"><span style="{{ r.ageStyle }}">{{ r.age }}</span></div>
+            <div style="flex-grow: 1; color: #6b7280;">{{ r.last }}</div>
+            <div style="width: 130px; display: flex; justify-content: flex-end;">
+              <button type="button" style="font-size: 12px; font-weight: 500; color: #4338ca; background: #eef2ff; border: 0; border-radius: 6px; padding: 5px 11px; cursor: pointer;">{{ r.action }}</button>
+            </div>
+          </div>
+          </sc-for>
+        </div>
+
+        <div style="flex-shrink: 0; background: #ffffff; border: 1px solid #e5e7eb; border-radius: 8px; padding: 13px 16px; display: flex; align-items: center; gap: 12px;">
+          <span style="font-size: 13px; color: #374151;">Mo can chase all five in one pass — text first, email the two commercial accounts.</span>
+          <div style="flex-grow: 1;"></div>
+          <button type="button" style="font-size: 13px; font-weight: 600; color: #ffffff; background: #41ae75; border: 0; border-radius: 6px; padding: 8px 16px; cursor: pointer;">Draft All Five</button>
+        </div>
+      </div>
+      </sc-if>
+
+      <!-- MARGIN VIEW -->
+      <sc-if value="{{ isMargin }}" hint-placeholder-val="{{ true }}">
+      <div style="flex-grow: 1; padding: 18px 22px; display: flex; flex-direction: column; gap: 12px; min-height: 0;">
+
+        <div style="display: flex; gap: 10px;">
+          <div style="flex-grow: 1; background: #ffffff; border: 1px solid #e5e7eb; border-radius: 8px; padding: 14px 16px;">
+            <div style="font-size: 11px; font-weight: 600; color: #6b7280; text-transform: uppercase; letter-spacing: 0.05em;">Revenue</div>
+            <div style="font-size: 30px; font-weight: 700; margin-top: 4px;">$62,840</div>
+            <div style="font-size: 12px; color: #065f46; font-weight: 500;">Up 8% on last week</div>
+          </div>
+          <div style="flex-grow: 1; background: #ffffff; border: 1px solid #e5e7eb; border-radius: 8px; padding: 14px 16px;">
+            <div style="font-size: 11px; font-weight: 600; color: #6b7280; text-transform: uppercase; letter-spacing: 0.05em;">Gross margin</div>
+            <div style="font-size: 30px; font-weight: 700; margin-top: 4px;">41.2%</div>
+            <div style="font-size: 12px; color: #991b1b; font-weight: 500;">Down 4.6 points</div>
+          </div>
+          <div style="flex-grow: 1; background: #ffffff; border: 1px solid #e5e7eb; border-radius: 8px; padding: 14px 16px;">
+            <div style="font-size: 11px; font-weight: 600; color: #6b7280; text-transform: uppercase; letter-spacing: 0.05em;">Billable utilization</div>
+            <div style="font-size: 30px; font-weight: 700; margin-top: 4px;">62%</div>
+            <div style="font-size: 12px; color: #92400e; font-weight: 500;">Your normal is 74%</div>
+          </div>
+        </div>
+
+        <div style="flex-grow: 1; background: #ffffff; border: 1px solid #e5e7eb; border-radius: 8px; box-shadow: 0 1px 2px 0 rgba(0,0,0,0.05); padding: 18px 20px; display: flex; flex-direction: column; gap: 14px; min-height: 0;">
+          <div style="font-size: 14px; font-weight: 600;">Margin by job type</div>
+          <sc-for list="{{ bars }}" as="b" hint-placeholder-count="4">
+          <div style="display: flex; align-items: center; gap: 14px;">
+            <div style="width: 150px; font-size: 13px; color: #374151;">{{ b.label }}</div>
+            <div style="flex-grow: 1; height: 22px; background: #f3f4f6; border-radius: 4px; overflow: hidden;">
+              <div style="{{ b.barStyle }}"></div>
+            </div>
+            <div style="width: 54px; text-align: right; font-size: 13px; font-weight: 600;">{{ b.pct }}</div>
+            <div style="width: 190px; font-size: 12px; color: #6b7280;">{{ b.note }}</div>
+          </div>
+          </sc-for>
+
+          <div style="margin-top: auto; background: #f9fafb; border: 1px solid #e5e7eb; border-radius: 8px; padding: 13px 15px; display: flex; gap: 11px; align-items: flex-start;">
+            <span style="width: 22px; height: 22px; border-radius: 9999px; background: #ecfdf5; border: 1px solid #a7f3d0; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 1px;">
+              <span style="width: 7px; height: 7px; border-radius: 9999px; background: #41ae75;"></span>
+            </span>
+            <div style="font-size: 13px; line-height: 1.55; color: #374151;">Install margin is the whole drop. Three changeouts went out at last year's equipment cost — the Carrier list went up 11% in June and the price book never moved. Want me to reprice the 14 install tasks and show you the before and after?</div>
+          </div>
+        </div>
+      </div>
+      </sc-if>
+
+    </div>
+  </div>
+</div>
+</x-dc>
+
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { view: 'board' };
+  }
+
+  chip(active) {
+    var base = 'font-size: 12px; font-weight: 500; border-radius: 9999px; padding: 6px 13px; cursor: pointer; font-family: inherit;';
+    if (active) {
+      return base + ' background: #111827; color: #ffffff; border: 1px solid #111827;';
+    }
+    return base + ' background: #ffffff; color: #374151; border: 1px solid #d1d5db;';
+  }
+
+  jobStyle(kind) {
+    var base = 'height: 62px; border-radius: 6px; padding: 8px 10px; display: flex; flex-direction: column; justify-content: center; box-sizing: border-box;';
+    if (kind === 'moved') {
+      return base + ' flex-grow: 1.4; background: #ecfdf5; border: 1px solid #41ae75; color: #065f46;';
+    }
+    if (kind === 'long') {
+      return base + ' flex-grow: 2.6; background: #fef3c7; border: 1px solid #fcd34d; color: #92400e;';
+    }
+    if (kind === 'locked') {
+      return base + ' flex-grow: 1.2; background: #eef2ff; border: 1px solid #c7d2fe; color: #3730a3;';
+    }
+    return base + ' flex-grow: 1.2; background: #f9fafb; border: 1px solid #e5e7eb; color: #374151;';
+  }
+
+  avatar(color) {
+    return 'width: 26px; height: 26px; border-radius: 9999px; color: #ffffff; font-size: 10px; font-weight: 600; display: flex; align-items: center; justify-content: center; flex-shrink: 0; background: ' + color + ';';
+  }
+
+  agePill(tone) {
+    var base = 'font-size: 11px; font-weight: 600; border-radius: 9999px; padding: 3px 9px;';
+    if (tone === 'bad') return base + ' background: #fee2e2; color: #991b1b;';
+    if (tone === 'warn') return base + ' background: #fef3c7; color: #92400e;';
+    return base + ' background: #f3f4f6; color: #374151;';
+  }
+
+  renderVals() {
+    var v = this.state.view;
+    var self = this;
+
+    var titles = {
+      board: ['Dispatch — Tue, Sep 22', 'built from your last message'],
+      ar: ['Accounts receivable', 'as of 7:02 am today'],
+      margin: ['Margin — week to date', 'compared with the four weeks before']
+    };
+
+    return {
+      isBoard: v === 'board',
+      isAr: v === 'ar',
+      isMargin: v === 'margin',
+      canvasTitle: titles[v][0],
+      canvasSub: titles[v][1],
+
+      showBoard: function () { self.setState({ view: 'board' }); },
+      showAr: function () { self.setState({ view: 'ar' }); },
+      showMargin: function () { self.setState({ view: 'margin' }); },
+
+      chipBoard: this.chip(v === 'board'),
+      chipAr: this.chip(v === 'ar'),
+      chipMargin: this.chip(v === 'margin'),
+
+      rows: [
+        {
+          name: 'Luis Ortega', trade: 'Plumbing', initials: 'LO', avatarStyle: this.avatar('#4338ca'),
+          jobs: [
+            { title: 'Delgado repipe', time: '8:00 am — still on site', style: this.jobStyle('long'), moved: false },
+            { title: 'Open', time: 'cleared', style: this.jobStyle('plain'), moved: false }
+          ]
+        },
+        {
+          name: 'Marcus Webb', trade: 'HVAC', initials: 'MW', avatarStyle: this.avatar('#41ae75'),
+          jobs: [
+            { title: 'No heat — Vance', time: '8:00 am', style: this.jobStyle('plain'), moved: false },
+            { title: 'Chen diagnostic', time: '2:00 pm', style: this.jobStyle('moved'), moved: true },
+            { title: 'Brennan drain', time: '3:30 pm', style: this.jobStyle('moved'), moved: true }
+          ]
+        },
+        {
+          name: 'Dana Reyes', trade: 'HVAC', initials: 'DR', avatarStyle: this.avatar('#8b5cf6'),
+          jobs: [
+            { title: 'Ramirez maintenance', time: '9:00 am — you locked this', style: this.jobStyle('locked'), moved: false },
+            { title: 'Okafor tune-up', time: '1:00 pm', style: this.jobStyle('plain'), moved: false }
+          ]
+        },
+        {
+          name: 'Sam Pike', trade: 'Electrical', initials: 'SP', avatarStyle: this.avatar('#f59e0b'),
+          jobs: [
+            { title: 'Peterson panel', time: '8:30 am', style: this.jobStyle('plain'), moved: false },
+            { title: 'Hartley tune-up', time: 'moved to Thu 10 am', style: this.jobStyle('moved'), moved: true }
+          ]
+        }
+      ],
+
+      arRows: [
+        { name: 'Bellweather Property Co.', inv: 'INV-2291', amt: '$6,480', age: '52 days', ageStyle: this.agePill('bad'), last: 'Emailed 11 days ago', action: 'Call + email' },
+        { name: 'Hartley, Jean', inv: 'INV-2310', amt: '$1,890', age: '38 days', ageStyle: this.agePill('bad'), last: 'No contact', action: 'Text now' },
+        { name: 'Okafor, Daniel', inv: 'INV-2344', amt: '$2,885', age: '31 days', ageStyle: this.agePill('warn'), last: 'Texted 4 days ago', action: 'Text now' },
+        { name: 'Ridgeline Dental', inv: 'INV-2351', amt: '$4,120', age: '24 days', ageStyle: this.agePill('warn'), last: 'Invoice opened twice', action: 'Send link' },
+        { name: 'Vance, Marta', inv: 'INV-2368', amt: '$740', age: '12 days', ageStyle: this.agePill('ok'), last: 'Invoice opened', action: 'Leave it' }
+      ],
+
+      bars: [
+        { label: 'Service calls', pct: '54%', note: 'On target', barStyle: 'height: 100%; width: 54%; background: #41ae75;' },
+        { label: 'Maintenance', pct: '48%', note: 'On target', barStyle: 'height: 100%; width: 48%; background: #41ae75;' },
+        { label: 'Installs', pct: '21%', note: 'Was 34% last month', barStyle: 'height: 100%; width: 21%; background: #ef4444;' },
+        { label: 'Drain and sewer', pct: '46%', note: 'On target', barStyle: 'height: 100%; width: 46%; background: #41ae75;' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Web — Channels and what Mo pulled out of them</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:Inter,system-ui,sans-serif;background:#f9fafb;color:#111827}
+a{color:#4338ca}a:hover{color:#3730a3}
+button{font-family:inherit}
+</style>
+</helmet>
+
+<div style="width: 1440px; height: 900px; box-sizing: border-box; display: flex; flex-direction: column; background: #f9fafb; overflow: hidden;">
+
+  <div style="height: 52px; flex-shrink: 0; background: #111827; display: flex; align-items: center; padding: 0 16px; gap: 20px;">
+    <div style="display: flex; align-items: center; gap: 8px;">
+      <div style="width: 22px; height: 22px; border-radius: 6px; background: #41ae75; display: flex; align-items: center; justify-content: center;">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round"><path d="M4 18V7l8 7 8-7v11"></path></svg>
+      </div>
+      <span style="color: #ffffff; font-size: 15px; font-weight: 700; letter-spacing: -0.01em;">MotionOps</span>
+      <span style="color: #6b7280; font-size: 11px; font-weight: 600; border: 1px solid #374151; border-radius: 9999px; padding: 1px 7px; margin-left: 2px;">2.0</span>
+    </div>
+    <div style="display: flex; align-items: center; gap: 2px; margin-left: 12px;">
+      <div style="color: rgba(255,255,255,0.6); font-size: 13px; font-weight: 500; padding: 6px 13px; border-radius: 8px;">Mo</div>
+      <div style="color: rgba(255,255,255,0.6); font-size: 13px; font-weight: 500; padding: 6px 13px; border-radius: 8px;">Records</div>
+      <div style="background: #000000; color: #ffffff; font-size: 13px; font-weight: 500; padding: 6px 13px; border-radius: 8px;">Channels</div>
+      <div style="color: rgba(255,255,255,0.6); font-size: 13px; font-weight: 500; padding: 6px 13px; border-radius: 8px;">Ledger</div>
+    </div>
+    <div style="flex-grow: 1;"></div>
+    <div style="display: flex; align-items: center; gap: 7px; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.14); border-radius: 8px; padding: 5px 10px;">
+      <span style="width: 6px; height: 6px; border-radius: 9999px; background: #41ae75;"></span>
+      <span style="color: rgba(255,255,255,0.9); font-size: 12px; font-weight: 500;">Mo is answering the phone</span>
+    </div>
+    <div style="width: 30px; height: 30px; border-radius: 9999px; background: #4338ca; color: #ffffff; font-size: 12px; font-weight: 600; display: flex; align-items: center; justify-content: center;">TM</div>
+  </div>
+
+  <div style="flex-grow: 1; display: flex; min-height: 0;">
+
+    <!-- THREAD LIST -->
+    <div style="width: 306px; flex-shrink: 0; background: #ffffff; border-right: 1px solid #e5e7eb; display: flex; flex-direction: column;">
+      <div style="height: 48px; flex-shrink: 0; border-bottom: 1px solid #e5e7eb; display: flex; align-items: center; padding: 0 16px; gap: 8px;">
+        <span style="font-size: 14px; font-weight: 600;">All conversations</span>
+        <span style="font-size: 11px; font-weight: 600; color: #991b1b; background: #fee2e2; border-radius: 9999px; padding: 2px 8px;">3 need you</span>
+      </div>
+      <div style="flex-grow: 1; overflow: hidden;">
+        <sc-for list="{{ threads }}" as="t" hint-placeholder-count="6">
+        <div style="{{ t.rowStyle }}">
+          <div style="display: flex; align-items: center; gap: 8px;">
+            <span style="{{ t.chanStyle }}">{{ t.chan }}</span>
+            <span style="font-size: 13px; font-weight: 600; color: #111827; flex-grow: 1;">{{ t.name }}</span>
+            <span style="font-size: 11px; color: #9ca3af;">{{ t.time }}</span>
+          </div>
+          <div style="font-size: 12px; color: #6b7280; margin-top: 4px; line-height: 1.45;">{{ t.snippet }}</div>
+          <sc-if value="{{ t.badge }}" hint-placeholder-val="{{ true }}">
+          <div style="margin-top: 6px;"><span style="{{ t.badgeStyle }}">{{ t.badgeText }}</span></div>
+          </sc-if>
+        </div>
+        </sc-for>
+      </div>
+    </div>
+
+    <!-- CONVERSATION -->
+    <div style="flex-grow: 1; min-width: 0; display: flex; flex-direction: column; background: #f9fafb;">
+      <div style="height: 48px; flex-shrink: 0; background: #ffffff; border-bottom: 1px solid #e5e7eb; display: flex; align-items: center; padding: 0 20px; gap: 10px;">
+        <span style="font-size: 14px; font-weight: 600;">Marta Vance</span>
+        <span style="font-size: 12px; color: #6b7280;">(801) 555-0193 · 218 Quarry Rd · customer since 2021</span>
+        <div style="flex-grow: 1;"></div>
+        <span style="font-size: 11px; font-weight: 600; color: #065f46; background: #d1fae5; border-radius: 9999px; padding: 3px 9px;">Consent on file</span>
+      </div>
+
+      <div style="flex-grow: 1; padding: 20px 24px; display: flex; flex-direction: column; gap: 14px; overflow: hidden;">
+
+        <div style="align-self: center; font-size: 11px; font-weight: 600; color: #6b7280; background: #f3f4f6; border-radius: 9999px; padding: 4px 12px;">Yesterday · 9:41 pm · Inbound call, Mo answered on the second ring</div>
+
+        <div style="background: #ffffff; border: 1px solid #e5e7eb; border-radius: 10px; padding: 16px 18px; display: flex; flex-direction: column; gap: 12px;">
+          <div style="display: flex; align-items: center; gap: 9px;">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#6b7280" stroke-width="2.1" stroke-linecap="round"><path d="M22 16.9v3a2 2 0 01-2.2 2 19.8 19.8 0 01-8.6-3.1 19.5 19.5 0 01-6-6A19.8 19.8 0 012.1 4.2 2 2 0 014.1 2h3a2 2 0 012 1.7c.1 1 .4 1.9.7 2.8a2 2 0 01-.5 2.1L8.1 9.9a16 16 0 006 6l1.3-1.2a2 2 0 012.1-.5c.9.3 1.8.6 2.8.7a2 2 0 011.7 2z"></path></svg>
+            <span style="font-size: 13px; font-weight: 600;">Call transcript</span>
+            <span style="font-size: 12px; color: #9ca3af;">4 min 12 sec</span>
+            <div style="flex-grow: 1;"></div>
+            <button type="button" style="font-size: 12px; font-weight: 500; color: #4338ca; background: #eef2ff; border: 0; border-radius: 6px; padding: 5px 11px; cursor: pointer;">Play Recording</button>
+          </div>
+
+          <div style="display: flex; flex-direction: column; gap: 11px; border-top: 1px solid #f3f4f6; padding-top: 13px;">
+            <sc-for list="{{ turns }}" as="u" hint-placeholder-count="6">
+            <div style="display: flex; gap: 11px; align-items: flex-start;">
+              <span style="{{ u.whoStyle }}">{{ u.who }}</span>
+              <span style="font-size: 13px; line-height: 1.55; color: #374151; flex-grow: 1;">{{ u.text }}</span>
+            </div>
+            </sc-for>
+          </div>
+        </div>
+
+        <div style="align-self: center; font-size: 11px; font-weight: 600; color: #6b7280; background: #f3f4f6; border-radius: 9999px; padding: 4px 12px;">Today · 7:12 am</div>
+
+        <div style="align-self: flex-start; max-width: 460px; background: #ffffff; border: 1px solid #e5e7eb; border-radius: 12px 12px 12px 3px; padding: 11px 14px;">
+          <div style="font-size: 13px; line-height: 1.5; color: #374151;">Is he still coming? It is really cold in here.</div>
+          <div style="font-size: 11px; color: #9ca3af; margin-top: 4px;">SMS · 7:12 am</div>
+        </div>
+
+        <div style="align-self: flex-end; max-width: 460px; background: #111827; color: #ffffff; border-radius: 12px 12px 3px 12px; padding: 11px 14px;">
+          <div style="font-size: 13px; line-height: 1.5;">Marcus is on his way, about 18 minutes out. He is bringing a space heater for you to use while he works.</div>
+          <div style="font-size: 11px; color: rgba(255,255,255,0.55); margin-top: 4px;">Sent by Mo · 7:12 am · you never saw this one</div>
+        </div>
+
+      </div>
+
+      <div style="flex-shrink: 0; padding: 14px 24px 18px; background: #ffffff; border-top: 1px solid #e5e7eb;">
+        <div style="display: flex; align-items: center; gap: 10px; border: 1px solid #d1d5db; border-radius: 10px; padding: 9px 9px 9px 14px;">
+          <label for="ch-reply" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0);">Reply to Marta</label>
+          <input id="ch-reply" type="text" placeholder="Jump in, or let Mo handle it" style="flex-grow: 1; border: 0; outline: none; font-size: 14px; font-family: inherit; background: transparent;">
+          <button type="button" style="font-size: 12px; font-weight: 500; color: #374151; background: #ffffff; border: 1px solid #d1d5db; border-radius: 6px; padding: 6px 12px; cursor: pointer;">Take Over</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- EXTRACTION PANEL -->
+    <div style="width: 348px; flex-shrink: 0; background: #ffffff; border-left: 1px solid #e5e7eb; display: flex; flex-direction: column;">
+      <div style="height: 48px; flex-shrink: 0; border-bottom: 1px solid #e5e7eb; display: flex; align-items: center; padding: 0 18px;">
+        <span style="font-size: 14px; font-weight: 600;">What Mo took from this</span>
+      </div>
+      <div style="flex-grow: 1; padding: 18px; display: flex; flex-direction: column; gap: 12px; overflow: hidden;">
+
+        <div style="font-size: 12px; color: #6b7280; line-height: 1.5;">A conversation is not a note. Every one of these is a real record you can open.</div>
+
+        <sc-for list="{{ extracted }}" as="x" hint-placeholder-count="5">
+        <div style="border: 1px solid #e5e7eb; border-radius: 8px; padding: 13px 14px; display: flex; flex-direction: column; gap: 6px;">
+          <div style="display: flex; align-items: center; gap: 8px;">
+            <span style="{{ x.kindStyle }}">{{ x.kind }}</span>
+            <span style="font-size: 13px; font-weight: 600; color: #111827; flex-grow: 1;">{{ x.title }}</span>
+          </div>
+          <div style="font-size: 12px; color: #6b7280; line-height: 1.5;">{{ x.detail }}</div>
+        </div>
+        </sc-for>
+
+        <div style="background: #fef3c7; border: 1px solid #fcd34d; border-radius: 8px; padding: 13px 14px; display: flex; flex-direction: column; gap: 8px;">
+          <div style="font-size: 13px; font-weight: 600; color: #92400e;">One thing I am not sure about</div>
+          <div style="font-size: 12px; color: #92400e; line-height: 1.55;">She said "the unit out back is the old one." There are two units on this property. I did not guess which — Marcus will confirm on site.</div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+</x-dc>
+
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  row(active) {
+    var base = 'padding: 13px 16px; border-bottom: 1px solid #f3f4f6; cursor: pointer;';
+    return active ? base + ' background: #f9fafb; border-left: 3px solid #41ae75;' : base + ' border-left: 3px solid transparent;';
+  }
+  chan(kind) {
+    var base = 'font-size: 9px; font-weight: 700; letter-spacing: 0.05em; border-radius: 3px; padding: 2px 5px;';
+    if (kind === 'CALL') return base + ' background: #ddd6fe; color: #6d28d9;';
+    if (kind === 'SMS') return base + ' background: #dbeafe; color: #1e40af;';
+    if (kind === 'WEB') return base + ' background: #f3f4f6; color: #4b5563;';
+    return base + ' background: #d1fae5; color: #065f46;';
+  }
+  badge(tone) {
+    var base = 'font-size: 10px; font-weight: 600; border-radius: 4px; padding: 2px 7px;';
+    if (tone === 'red') return base + ' background: #fee2e2; color: #991b1b;';
+    if (tone === 'green') return base + ' background: #d1fae5; color: #065f46;';
+    return base + ' background: #fef3c7; color: #92400e;';
+  }
+  who(kind) {
+    var base = 'font-size: 11px; font-weight: 700; border-radius: 4px; padding: 2px 7px; flex-shrink: 0; width: 42px; text-align: center;';
+    if (kind === 'MO') return base + ' background: #111827; color: #ffffff;';
+    return base + ' background: #f3f4f6; color: #4b5563;';
+  }
+  kind(tone) {
+    var base = 'font-size: 9px; font-weight: 700; letter-spacing: 0.05em; border-radius: 3px; padding: 2px 6px;';
+    if (tone === 'job') return base + ' background: #d1fae5; color: #065f46;';
+    if (tone === 'cust') return base + ' background: #dbeafe; color: #1e40af;';
+    if (tone === 'equip') return base + ' background: #ddd6fe; color: #6d28d9;';
+    return base + ' background: #f3f4f6; color: #4b5563;';
+  }
+
+  renderVals() {
+    return {
+      threads: [
+        { rowStyle: this.row(true), chan: 'CALL', chanStyle: this.chan('CALL'), name: 'Marta Vance', time: '9:41 pm', snippet: 'No heat, two kids at home. Mo booked 8 am with Marcus.', badge: true, badgeText: 'Booked by Mo', badgeStyle: this.badge('green') },
+        { rowStyle: this.row(false), chan: 'SMS', chanStyle: this.chan('SMS'), name: 'Jean Hartley', time: '8:02 am', snippet: '"Thursday works, thanks for letting me know."', badge: false, badgeText: '', badgeStyle: this.badge('green') },
+        { rowStyle: this.row(false), chan: 'CALL', chanStyle: this.chan('CALL'), name: 'Bellweather Property Co.', time: '8:20 am', snippet: 'Asked about the 52-day invoice. Wants a PO reference.', badge: true, badgeText: 'Needs you', badgeStyle: this.badge('red') },
+        { rowStyle: this.row(false), chan: 'WEB', chanStyle: this.chan('WEB'), name: 'Gabriel Ruiz', time: '8:35 am', snippet: 'Booked online — AC not cooling, Thursday afternoon.', badge: false, badgeText: '', badgeStyle: this.badge('green') },
+        { rowStyle: this.row(false), chan: 'SMS', chanStyle: this.chan('SMS'), name: 'Daniel Okafor', time: '9:14 am', snippet: '"How much would a whole new system run me?"', badge: true, badgeText: 'Mo drafted a quote', badgeStyle: this.badge('amber') },
+        { rowStyle: this.row(false), chan: 'CALL', chanStyle: this.chan('CALL'), name: 'Ridgeline Dental', time: '9:50 am', snippet: 'Front office asked to move the quarterly PM to the 30th.', badge: false, badgeText: '', badgeStyle: this.badge('green') }
+      ],
+
+      turns: [
+        { who: 'MARTA', whoStyle: this.who('C'), text: 'Hi, um, our heat is out. It is nine at night, I know, I did not expect anyone to pick up.' },
+        { who: 'MO', whoStyle: this.who('MO'), text: 'You have got me. Sorry about the heat — is anyone in the house at risk from the cold tonight?' },
+        { who: 'MARTA', whoStyle: this.who('C'), text: 'I have got two little ones. It is fifty-eight in here.' },
+        { who: 'MO', whoStyle: this.who('MO'), text: 'Then let us get someone there first thing. I have you at 218 Quarry Road, is that still right?' },
+        { who: 'MARTA', whoStyle: this.who('C'), text: 'Yes. And the unit out back is the old one.' },
+        { who: 'MO', whoStyle: this.who('MO'), text: 'Got it. Marcus will be there between eight and ten. It is $89 for the diagnostic and we waive it if you have us do the repair. I will text you when he is on his way.' }
+      ],
+
+      extracted: [
+        { kind: 'JOB', kindStyle: this.kind('job'), title: 'No heat — diagnostic', detail: 'Tomorrow 8:00–10:00 am · Marcus Webb · priority raised: young children, 58 degrees' },
+        { kind: 'CUSTOMER', kindStyle: this.kind('cust'), title: 'Marta Vance — updated', detail: 'Mobile confirmed. Preferred channel set to SMS. Household note added.' },
+        { kind: 'PROPERTY', kindStyle: this.kind('equip'), title: '218 Quarry Rd', detail: 'Two units on file. Rear unit flagged for the tech to identify.' },
+        { kind: 'SOURCE', kindStyle: this.kind('gray'), title: 'Google Local Services', detail: 'Call attributed. $41 cost per booked job this month on this channel.' },
+        { kind: 'TASK', kindStyle: this.kind('gray'), title: 'Space heater on the truck', detail: 'Added to Marcus’s load list for tomorrow morning.' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

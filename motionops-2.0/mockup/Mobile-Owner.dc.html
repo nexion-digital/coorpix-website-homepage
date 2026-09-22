@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Mobile — The owner asks a question</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:Inter,system-ui,sans-serif;background:#f9fafb;color:#111827}
+a{color:#4338ca}a:hover{color:#3730a3}
+button{font-family:inherit}
+</style>
+</helmet>
+
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #f9fafb; display: flex; flex-direction: column; overflow: hidden;">
+
+  <div style="flex-shrink: 0; background: #ffffff; border-bottom: 1px solid #e5e7eb; padding: 14px 18px; display: flex; align-items: center; gap: 10px;">
+    <span style="width: 30px; height: 30px; border-radius: 9999px; background: #ecfdf5; border: 1px solid #a7f3d0; display: flex; align-items: center; justify-content: center;">
+      <span style="width: 9px; height: 9px; border-radius: 9999px; background: #41ae75;"></span>
+    </span>
+    <div style="flex-grow: 1;">
+      <div style="font-size: 15px; font-weight: 600;">Mo</div>
+      <div style="font-size: 11px; color: #6b7280;">Friday, 4:12 pm</div>
+    </div>
+    <button type="button" aria-label="Ledger" style="width: 32px; height: 32px; border: 1px solid #e5e7eb; background: #ffffff; border-radius: 8px; cursor: pointer; display: flex; align-items: center; justify-content: center;">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#6b7280" stroke-width="2.1" stroke-linecap="round"><path d="M4 6h16"></path><path d="M4 12h16"></path><path d="M4 18h10"></path></svg>
+    </button>
+  </div>
+
+  <div style="flex-grow: 1; padding: 16px 18px; display: flex; flex-direction: column; gap: 13px; min-height: 0; overflow: hidden;">
+
+    <div style="align-self: flex-end; max-width: 280px; background: #111827; color: #ffffff; border-radius: 14px 14px 4px 14px; padding: 11px 14px;">
+      <div style="font-size: 14px; line-height: 1.5;">How'd we do this week?</div>
+      <div style="display: flex; align-items: center; gap: 6px; margin-top: 5px;">
+        <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.5)" stroke-width="2.4" stroke-linecap="round"><rect x="9" y="2" width="6" height="12" rx="3"></rect><path d="M5 11a7 7 0 0014 0"></path></svg>
+        <span style="font-size: 11px; color: rgba(255,255,255,0.5);">voice</span>
+      </div>
+    </div>
+
+    <div style="font-size: 14px; line-height: 1.6; color: #111827; padding-right: 30px;">Best week since June on revenue. Margin slipped, and I know why.</div>
+
+    <div style="background: #ffffff; border: 1px solid #e5e7eb; border-radius: 14px; box-shadow: 0 1px 2px 0 rgba(0,0,0,0.05); overflow: hidden;">
+      <div style="display: flex; border-bottom: 1px solid #f3f4f6;">
+        <div style="flex-grow: 1; padding: 14px 15px; border-right: 1px solid #f3f4f6;">
+          <div style="font-size: 10px; font-weight: 600; color: #6b7280; text-transform: uppercase; letter-spacing: 0.05em;">Revenue</div>
+          <div style="font-size: 22px; font-weight: 700; margin-top: 3px;">$62,840</div>
+          <div style="font-size: 11px; font-weight: 500; color: #065f46; margin-top: 1px;">Up 8%</div>
+        </div>
+        <div style="flex-grow: 1; padding: 14px 15px;">
+          <div style="font-size: 10px; font-weight: 600; color: #6b7280; text-transform: uppercase; letter-spacing: 0.05em;">Margin</div>
+          <div style="font-size: 22px; font-weight: 700; margin-top: 3px;">41.2%</div>
+          <div style="font-size: 11px; font-weight: 500; color: #991b1b; margin-top: 1px;">Down 4.6 pts</div>
+        </div>
+      </div>
+      <div style="padding: 14px 15px; display: flex; flex-direction: column; gap: 10px;">
+        <div style="font-size: 12px; font-weight: 600; color: #374151;">Where the margin went</div>
+        <sc-for list="{{ bars }}" as="b" hint-placeholder-count="4">
+        <div style="display: flex; align-items: center; gap: 10px;">
+          <span style="width: 92px; font-size: 12px; color: #6b7280;">{{ b.label }}</span>
+          <div style="flex-grow: 1; height: 16px; background: #f3f4f6; border-radius: 4px; overflow: hidden;">
+            <div style="{{ b.barStyle }}"></div>
+          </div>
+          <span style="width: 34px; text-align: right; font-size: 12px; font-weight: 600;">{{ b.pct }}</span>
+        </div>
+        </sc-for>
+      </div>
+    </div>
+
+    <div style="font-size: 14px; line-height: 1.6; color: #111827; padding-right: 30px;">Three changeouts went out at last year's equipment cost. Carrier's list went up 11% in June and nobody touched the price book.</div>
+
+    <div style="background: #ecfdf5; border: 1px solid #a7f3d0; border-radius: 14px; padding: 14px 15px; display: flex; flex-direction: column; gap: 11px;">
+      <div style="font-size: 13px; line-height: 1.55; color: #065f46;">I can reprice all 14 install tasks off the current supplier list and show you before and after. Nothing goes out to a customer until you look.</div>
+      <div style="display: flex; gap: 8px;">
+        <button type="button" style="flex-grow: 1; height: 44px; border-radius: 10px; border: 0; background: #41ae75; color: #ffffff; font-size: 14px; font-weight: 600; cursor: pointer;">Do It</button>
+        <button type="button" style="flex-grow: 1; height: 44px; border-radius: 10px; border: 1px solid #a7f3d0; background: #ffffff; color: #065f46; font-size: 14px; font-weight: 500; cursor: pointer;">Show Me First</button>
+      </div>
+    </div>
+
+    <div style="display: flex; flex-wrap: wrap; gap: 7px;">
+      <button type="button" style="font-size: 12px; font-weight: 500; background: #ffffff; color: #374151; border: 1px solid #d1d5db; border-radius: 9999px; padding: 7px 13px; cursor: pointer;">Which techs?</button>
+      <button type="button" style="font-size: 12px; font-weight: 500; background: #ffffff; color: #374151; border: 1px solid #d1d5db; border-radius: 9999px; padding: 7px 13px; cursor: pointer;">Book next week</button>
+    </div>
+
+  </div>
+
+  <div style="flex-shrink: 0; background: #ffffff; border-top: 1px solid #e5e7eb; padding: 12px 18px 20px;">
+    <div style="display: flex; align-items: center; gap: 10px; border: 1px solid #d1d5db; border-radius: 14px; padding: 8px 8px 8px 15px;">
+      <label for="own-say" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0);">Ask Mo anything</label>
+      <input id="own-say" type="text" placeholder="Ask Mo anything" style="flex-grow: 1; border: 0; outline: none; font-size: 15px; font-family: inherit; background: transparent;">
+      <button type="button" aria-label="Hold to talk" style="width: 40px; height: 40px; border-radius: 9999px; border: 0; background: #41ae75; cursor: pointer; display: flex; align-items: center; justify-content: center;">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.1" stroke-linecap="round"><rect x="9" y="2" width="6" height="12" rx="3"></rect><path d="M5 11a7 7 0 0014 0"></path><path d="M12 18v4"></path></svg>
+      </button>
+    </div>
+  </div>
+</div>
+</x-dc>
+
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      bars: [
+        { label: 'Service', pct: '54%', barStyle: 'height: 100%; width: 54%; background: #41ae75;' },
+        { label: 'Maintenance', pct: '48%', barStyle: 'height: 100%; width: 48%; background: #41ae75;' },
+        { label: 'Installs', pct: '21%', barStyle: 'height: 100%; width: 21%; background: #ef4444;' },
+        { label: 'Drain', pct: '46%', barStyle: 'height: 100%; width: 46%; background: #41ae75;' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

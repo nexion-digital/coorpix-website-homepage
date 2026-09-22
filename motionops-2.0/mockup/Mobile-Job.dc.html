@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Mobile — On site, offline, by voice</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:Inter,system-ui,sans-serif;background:#f9fafb;color:#111827}
+a{color:#4338ca}a:hover{color:#3730a3}
+button{font-family:inherit}
+</style>
+</helmet>
+
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #f9fafb; display: flex; flex-direction: column; overflow: hidden;">
+
+  <!-- HEADER -->
+  <div style="flex-shrink: 0; background: #111827; padding: 16px 18px 14px; display: flex; flex-direction: column; gap: 11px;">
+    <div style="display: flex; align-items: center; gap: 9px;">
+      <button type="button" aria-label="Back" style="width: 30px; height: 30px; border: 0; background: rgba(255,255,255,0.08); border-radius: 8px; cursor: pointer; display: flex; align-items: center; justify-content: center;">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round"><path d="M15 18l-6-6 6-6"></path></svg>
+      </button>
+      <div style="flex-grow: 1;">
+        <div style="font-size: 15px; font-weight: 600; color: #ffffff;">Delgado repipe</div>
+        <div style="font-size: 12px; color: rgba(255,255,255,0.55);">1140 Sycamore Dr</div>
+      </div>
+      <div style="display: flex; align-items: center; gap: 6px; background: rgba(245,158,11,0.16); border: 1px solid rgba(245,158,11,0.4); border-radius: 9999px; padding: 4px 10px;">
+        <span style="width: 6px; height: 6px; border-radius: 9999px; background: #f59e0b;"></span>
+        <span style="font-size: 11px; font-weight: 600; color: #fcd34d;">Offline</span>
+      </div>
+    </div>
+
+    <div style="display: flex; align-items: center; gap: 10px; background: rgba(255,255,255,0.06); border-radius: 10px; padding: 10px 13px;">
+      <span style="width: 8px; height: 8px; border-radius: 9999px; background: #41ae75;"></span>
+      <span style="font-size: 13px; color: rgba(255,255,255,0.9);">On the clock</span>
+      <div style="flex-grow: 1;"></div>
+      <span style="font-size: 17px; font-weight: 700; color: #ffffff; font-variant-numeric: tabular-nums;">3:42:18</span>
+    </div>
+  </div>
+
+  <!-- BODY -->
+  <div style="flex-grow: 1; padding: 16px 18px; display: flex; flex-direction: column; gap: 13px; min-height: 0; overflow: hidden;">
+
+    <div style="background: #ffffff; border: 1px solid #e5e7eb; border-radius: 12px; padding: 14px 15px; display: flex; flex-direction: column; gap: 11px;">
+      <div style="display: flex; align-items: center; gap: 8px;">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#6b7280" stroke-width="2.2" stroke-linecap="round"><rect x="9" y="2" width="6" height="12" rx="3"></rect><path d="M5 11a7 7 0 0014 0"></path><path d="M12 18v4"></path></svg>
+        <span style="font-size: 11px; font-weight: 600; color: #6b7280; text-transform: uppercase; letter-spacing: 0.05em;">You said, 22 seconds ago</span>
+      </div>
+      <div style="font-size: 14px; line-height: 1.55; color: #111827; font-style: italic;">"Job grew. Whole hot side is galvanized so I am repiping the upstairs bath too. Used another forty feet of half inch, six elbows, two ball valves. Add three hours."</div>
+    </div>
+
+    <div style="display: flex; align-items: center; gap: 9px; padding-left: 4px;">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#41ae75" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14"></path><path d="M19 12l-7 7-7-7"></path></svg>
+      <span style="font-size: 12px; font-weight: 600; color: #065f46;">Mo logged all of it</span>
+    </div>
+
+    <div style="background: #ffffff; border: 1px solid #e5e7eb; border-radius: 12px; overflow: hidden;">
+      <div style="padding: 12px 15px; border-bottom: 1px solid #f3f4f6; display: flex; align-items: center;">
+        <span style="font-size: 13px; font-weight: 600;">Work order</span>
+        <div style="flex-grow: 1;"></div>
+        <span style="font-size: 11px; font-weight: 600; color: #92400e; background: #fef3c7; border-radius: 9999px; padding: 3px 9px;">4 changes queued</span>
+      </div>
+
+      <sc-for list="{{ lines }}" as="l" hint-placeholder-count="5">
+      <div style="padding: 11px 15px; border-bottom: 1px solid #f3f4f6; display: flex; align-items: center; gap: 11px;">
+        <span style="{{ l.tagStyle }}">{{ l.tag }}</span>
+        <div style="flex-grow: 1; min-width: 0;">
+          <div style="font-size: 13px; font-weight: 500; color: #111827;">{{ l.label }}</div>
+          <div style="font-size: 11px; color: #9ca3af; margin-top: 1px;">{{ l.sub }}</div>
+        </div>
+        <span style="font-size: 13px; font-weight: 600; color: #111827;">{{ l.amount }}</span>
+      </div>
+      </sc-for>
+
+      <div style="padding: 12px 15px; background: #f9fafb; display: flex; align-items: center;">
+        <span style="font-size: 13px; font-weight: 600; color: #374151;">Running total</span>
+        <div style="flex-grow: 1;"></div>
+        <span style="font-size: 17px; font-weight: 700;">$4,285.00</span>
+      </div>
+    </div>
+
+    <div style="background: #fef3c7; border: 1px solid #fcd34d; border-radius: 12px; padding: 13px 15px; display: flex; gap: 11px; align-items: flex-start;">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#92400e" stroke-width="2.2" stroke-linecap="round" style="flex-shrink: 0; margin-top: 2px;"><path d="M12 9v4"></path><path d="M12 17h.01"></path><path d="M10.3 3.9L2 18a2 2 0 001.7 3h16.6a2 2 0 001.7-3L13.7 3.9a2 2 0 00-3.4 0z"></path></svg>
+      <div style="display: flex; flex-direction: column; gap: 7px;">
+        <div style="font-size: 13px; line-height: 1.5; color: #92400e;">This is $1,840 over the signed price. She has to approve it before you keep going.</div>
+        <button type="button" style="align-self: flex-start; font-size: 13px; font-weight: 600; color: #ffffff; background: #92400e; border: 0; border-radius: 8px; padding: 9px 15px; cursor: pointer;">Get Her Signature</button>
+      </div>
+    </div>
+
+    <div style="display: flex; gap: 9px;">
+      <div style="width: 66px; height: 66px; border-radius: 10px; background: #e5e7eb; display: flex; align-items: center; justify-content: center;"><span style="font-size: 10px; color: #6b7280;">[PHOTO]</span></div>
+      <div style="width: 66px; height: 66px; border-radius: 10px; background: #e5e7eb; display: flex; align-items: center; justify-content: center;"><span style="font-size: 10px; color: #6b7280;">[PHOTO]</span></div>
+      <div style="width: 66px; height: 66px; border-radius: 10px; background: #e5e7eb; display: flex; align-items: center; justify-content: center;"><span style="font-size: 10px; color: #6b7280;">[PHOTO]</span></div>
+      <button type="button" style="width: 66px; height: 66px; border-radius: 10px; border: 1px dashed #d1d5db; background: #ffffff; cursor: pointer; display: flex; align-items: center; justify-content: center;" aria-label="Add a photo">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#6b7280" stroke-width="2" stroke-linecap="round"><path d="M12 5v14"></path><path d="M5 12h14"></path></svg>
+      </button>
+    </div>
+
+  </div>
+
+  <!-- FOOTER -->
+  <div style="flex-shrink: 0; background: #ffffff; border-top: 1px solid #e5e7eb; padding: 14px 18px 20px; display: flex; flex-direction: column; gap: 11px;">
+    <div style="display: flex; align-items: center; gap: 8px;">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#9ca3af" stroke-width="2.2" stroke-linecap="round"><path d="M12 6v6l4 2"></path><circle cx="12" cy="12" r="9"></circle></svg>
+      <span style="font-size: 12px; color: #6b7280;">4 changes and 3 photos will send when you get signal.</span>
+    </div>
+    <div style="display: flex; gap: 10px; align-items: center;">
+      <button type="button" style="flex-grow: 1; height: 54px; border-radius: 14px; border: 0; background: #111827; color: #ffffff; font-size: 15px; font-weight: 600; cursor: pointer;">I Am Done Here</button>
+      <button type="button" style="width: 54px; height: 54px; border-radius: 9999px; border: 0; background: #41ae75; cursor: pointer; display: flex; align-items: center; justify-content: center;" aria-label="Hold to talk to Mo">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.1" stroke-linecap="round"><rect x="9" y="2" width="6" height="12" rx="3"></rect><path d="M5 11a7 7 0 0014 0"></path><path d="M12 18v4"></path></svg>
+      </button>
+    </div>
+  </div>
+</div>
+</x-dc>
+
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  tag(kind) {
+    var base = 'font-size: 9px; font-weight: 700; letter-spacing: 0.04em; border-radius: 3px; padding: 3px 6px; flex-shrink: 0; width: 46px; text-align: center;';
+    if (kind === 'NEW') return base + ' background: #d1fae5; color: #065f46;';
+    if (kind === 'TIME') return base + ' background: #dbeafe; color: #1e40af;';
+    return base + ' background: #f3f4f6; color: #4b5563;';
+  }
+  renderVals() {
+    return {
+      lines: [
+        { tag: 'SIGNED', tagStyle: this.tag('SIGNED'), label: 'Main line repipe, half inch copper', sub: 'from the original estimate', amount: '$2,445' },
+        { tag: 'NEW', tagStyle: this.tag('NEW'), label: 'Upstairs bath repipe', sub: 'priced from your book, galvanized replacement', amount: '$1,190' },
+        { tag: 'NEW', tagStyle: this.tag('NEW'), label: '40 ft half inch copper, 6 elbows, 2 ball valves', sub: 'pulled off your truck stock', amount: '$268' },
+        { tag: 'TIME', tagStyle: this.tag('TIME'), label: 'Labor, 3 additional hours', sub: 'job time, not payroll time', amount: '$382' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

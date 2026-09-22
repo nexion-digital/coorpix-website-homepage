@@ -1,0 +1,68 @@
+{
+  "v": 3,
+  "createdOnFiles": { "v": 1, "at": "2026-09-22T12:00:00Z" },
+  "title": "MotionOps 2.0 — Conversation-First Mockups",
+  "launch": { "view": "canvas" },
+  "pages": [],
+  "designSystems": [
+    {
+      "title": "MotionOps Design System",
+      "namespace": "motionops",
+      "artifact": "https://claude.ai/artifact/VEC3bTphsRV8pYTxwoz1Uq",
+      "version": "1789746684-61ba",
+      "copiedAt": "2026-09-22T12:00:00Z"
+    }
+  ],
+  "boards": {
+    "Main.dc.html": { "x": 0, "y": 0, "w": 1440, "h": 900, "title": "Mo + Canvas — the day", "is_interactive": true },
+    "Web-Quote.dc.html": { "x": 1520, "y": 0, "w": 1440, "h": 900, "title": "A quote from one sentence" },
+    "Web-Channels.dc.html": { "x": 3040, "y": 0, "w": 1440, "h": 900, "title": "Channels — and what Mo pulled out" },
+    "Web-Ledger.dc.html": { "x": 4560, "y": 0, "w": 1440, "h": 900, "title": "Ledger + the autonomy dial" },
+    "Mobile-Truck.dc.html": { "x": 0, "y": 1300, "w": 390, "h": 844, "title": "Tech — truck mode" },
+    "Mobile-Job.dc.html": { "x": 470, "y": 1300, "w": 390, "h": 844, "title": "Tech — on site, offline" },
+    "Mobile-Confirm.dc.html": { "x": 940, "y": 1300, "w": 390, "h": 844, "title": "Money — read it back" },
+    "Mobile-Owner.dc.html": { "x": 1410, "y": 1300, "w": 390, "h": 844, "title": "Owner — ask anything" },
+    "Mobile-Customer.dc.html": { "x": 1880, "y": 1300, "w": 390, "h": 844, "title": "Homeowner — what they see" }
+  },
+  "order": [
+    "Main.dc.html",
+    "Web-Quote.dc.html",
+    "Web-Channels.dc.html",
+    "Web-Ledger.dc.html",
+    "Mobile-Truck.dc.html",
+    "Mobile-Job.dc.html",
+    "Mobile-Confirm.dc.html",
+    "Mobile-Owner.dc.html",
+    "Mobile-Customer.dc.html"
+  ],
+  "notes": {
+    "web-title": {
+      "x": 0,
+      "y": -300,
+      "text": "The web app — you talk, Mo builds the screen",
+      "kind": "title1",
+      "maxW": 6000
+    },
+    "mobile-title": {
+      "x": 0,
+      "y": 1000,
+      "text": "The mobile app — voice first, offline, in a truck",
+      "kind": "title1",
+      "maxW": 2270
+    },
+    "legend": {
+      "x": 2400,
+      "y": 1300,
+      "w": 440,
+      "text": "Three classes of action, the same everywhere\n\nGREEN — Mo just does it. Notes, statuses, drafts, filing photos, transcription. Logged, undoable, never asks.\n\nAMBER — preview and one tap. Anything that leaves the building or moves a person: customer texts, schedule changes, reassignment.\n\nRED — Mo reads the numbers back. Invoices, payments, payroll, contracts, deletions. Never auto-executes, whatever the autonomy dial says.",
+      "fill": "green"
+    },
+    "surfaces": {
+      "x": 2400,
+      "y": 1960,
+      "w": 440,
+      "text": "Conversation-first is not conversation-only\n\nFive surfaces, all reachable by talking: Mo (the conversation), Canvas (UI generated per question, thrown away after), Ledger (what Mo did, with undo), Records (the ordinary tables your bookkeeper needs), Channels (every customer conversation in one place).\n\nRecords exists on purpose. Nobody trusts a system they cannot look inside.",
+      "fill": "blue"
+    }
+  }
+}

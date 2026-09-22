@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Mobile — What the homeowner sees</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:Inter,system-ui,sans-serif;background:#ffffff;color:#111827}
+a{color:#4338ca}a:hover{color:#3730a3}
+button{font-family:inherit}
+</style>
+</helmet>
+
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #ffffff; display: flex; flex-direction: column; overflow: hidden;">
+
+  <div style="flex-shrink: 0; background: #f9fafb; border-bottom: 1px solid #e5e7eb; padding: 14px 16px; display: flex; align-items: center; gap: 11px;">
+    <button type="button" aria-label="Back" style="width: 28px; height: 28px; border: 0; background: transparent; cursor: pointer; display: flex; align-items: center; justify-content: center;">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#4338ca" stroke-width="2.4" stroke-linecap="round"><path d="M15 18l-6-6 6-6"></path></svg>
+    </button>
+    <div style="width: 34px; height: 34px; border-radius: 9999px; background: #1c8c5d; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+      <span style="font-size: 12px; font-weight: 700; color: #ffffff;">SA</span>
+    </div>
+    <div style="flex-grow: 1;">
+      <div style="font-size: 15px; font-weight: 600;">Summit Air &amp; Plumbing</div>
+      <div style="font-size: 11px; color: #6b7280;">(801) 555-0100</div>
+    </div>
+  </div>
+
+  <div style="flex-grow: 1; padding: 16px 16px 0; display: flex; flex-direction: column; gap: 10px; min-height: 0; overflow: hidden;">
+
+    <div style="align-self: center; font-size: 11px; color: #9ca3af; padding: 2px 0 4px;">Yesterday 9:52 PM</div>
+
+    <div style="align-self: flex-start; max-width: 278px; background: #f3f4f6; border-radius: 18px 18px 18px 5px; padding: 10px 14px;">
+      <div style="font-size: 14px; line-height: 1.45; color: #111827;">Hi Marta — you're booked for tomorrow between 8 and 10 AM. Marcus will be your tech. Reply C to confirm or R to reschedule.</div>
+    </div>
+
+    <div style="align-self: flex-end; max-width: 278px; background: #41ae75; border-radius: 18px 18px 5px 18px; padding: 10px 14px;">
+      <div style="font-size: 14px; line-height: 1.45; color: #ffffff;">C</div>
+    </div>
+
+    <div style="align-self: center; font-size: 11px; color: #9ca3af; padding: 6px 0 4px;">Today 7:12 AM</div>
+
+    <div style="align-self: flex-end; max-width: 278px; background: #41ae75; border-radius: 18px 18px 5px 18px; padding: 10px 14px;">
+      <div style="font-size: 14px; line-height: 1.45; color: #ffffff;">Is he still coming? It is really cold in here.</div>
+    </div>
+
+    <div style="align-self: flex-start; max-width: 278px; background: #f3f4f6; border-radius: 18px 18px 18px 5px; padding: 10px 14px;">
+      <div style="font-size: 14px; line-height: 1.45; color: #111827;">He's on his way — about 18 minutes. He's bringing a space heater you can use while he works.</div>
+    </div>
+
+    <!-- ON MY WAY CARD -->
+    <div style="align-self: flex-start; width: 296px; background: #ffffff; border: 1px solid #e5e7eb; border-radius: 16px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1), 0 2px 4px -1px rgba(0,0,0,0.06); overflow: hidden;">
+      <div style="height: 104px; background: #e5e7eb; position: relative; display: flex; align-items: center; justify-content: center;">
+        <span style="font-size: 11px; color: #6b7280;">[LIVE MAP]</span>
+        <div style="position: absolute; bottom: 10px; left: 12px; background: #111827; color: #ffffff; font-size: 11px; font-weight: 600; border-radius: 9999px; padding: 4px 10px;">18 min away</div>
+      </div>
+      <div style="padding: 14px; display: flex; gap: 12px; align-items: center; border-bottom: 1px solid #f3f4f6;">
+        <div style="width: 46px; height: 46px; border-radius: 9999px; background: #d1d5db; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+          <span style="font-size: 9px; color: #6b7280;">[PHOTO]</span>
+        </div>
+        <div style="flex-grow: 1; min-width: 0;">
+          <div style="font-size: 14px; font-weight: 600;">Marcus Webb</div>
+          <div style="font-size: 12px; color: #6b7280;">HVAC · 6 years with us</div>
+          <div style="display: flex; align-items: center; gap: 4px; margin-top: 3px;">
+            <sc-for list="{{ stars }}" as="s" hint-placeholder-count="5">
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="#f59e0b" stroke="none"><path d="M12 2l3 6.5 7 1-5 5 1.2 7-6.2-3.3L5.8 21.5 7 14.5 2 9.5l7-1z"></path></svg>
+            </sc-for>
+            <span style="font-size: 11px; color: #6b7280; margin-left: 2px;">4.9</span>
+          </div>
+        </div>
+      </div>
+      <div style="padding: 11px 14px; display: flex; gap: 8px;">
+        <button type="button" style="flex-grow: 1; height: 38px; border-radius: 9px; border: 1px solid #d1d5db; background: #ffffff; color: #374151; font-size: 13px; font-weight: 500; cursor: pointer;">Call</button>
+        <button type="button" style="flex-grow: 1; height: 38px; border-radius: 9px; border: 0; background: #111827; color: #ffffff; font-size: 13px; font-weight: 600; cursor: pointer;">Track Marcus</button>
+      </div>
+    </div>
+
+    <div style="align-self: flex-start; max-width: 278px; background: #f3f4f6; border-radius: 18px 18px 18px 5px; padding: 10px 14px;">
+      <div style="font-size: 14px; line-height: 1.45; color: #111827;">The diagnostic is $89 and we waive it if you have us do the repair. Nothing else gets charged without you saying yes first.</div>
+    </div>
+
+    <div style="align-self: center; display: flex; align-items: center; gap: 6px; padding: 4px 0 10px;">
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#9ca3af" stroke-width="2.2" stroke-linecap="round"><rect x="4" y="11" width="16" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 018 0v4"></path></svg>
+      <span style="font-size: 11px; color: #9ca3af;">Replies are handled by Summit's assistant. Text HUMAN any time.</span>
+    </div>
+
+  </div>
+
+  <div style="flex-shrink: 0; border-top: 1px solid #e5e7eb; padding: 10px 16px 20px; display: flex; align-items: center; gap: 10px;">
+    <label for="cust-msg" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0);">Text message</label>
+    <input id="cust-msg" type="text" placeholder="Text Message" style="flex-grow: 1; border: 1px solid #d1d5db; border-radius: 9999px; padding: 10px 16px; font-size: 15px; font-family: inherit; outline: none;">
+    <button type="button" aria-label="Send" style="width: 36px; height: 36px; border-radius: 9999px; border: 0; background: #41ae75; cursor: pointer; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round"><path d="M12 19V5"></path><path d="M5 12l7-7 7 7"></path></svg>
+    </button>
+  </div>
+</div>
+</x-dc>
+
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return { stars: [1, 2, 3, 4, 5] };
+  }
+}
+</script>
+</body>
+</html>
